@@ -32,7 +32,7 @@ and fh.as_of_date=mla.as_of_date
 and fh.file_version=mla.file_version
 and fh.loaded_at=mla.max_loaded_at
 
-union all --- this uniion all is needed as i want to set a consistent is_current_row =1 for selection but we also need the other rows for audit and compliance
+union all --- this union all is needed as i want to set a consistent is_current_row =1 for selection but we also need the other rows for audit and compliance
 
 select fh.file_name,fh.loaded_at, fh.file_version,fh.fund_code, fh.as_of_date, fh.instrument_id, fh.currency, fh.mv_local, 0 as is_current_row from flattened_holdings fh left join max_loaded_at mla 
 on fh.fund_code=mla.fund_code
@@ -41,7 +41,7 @@ and fh.file_version=mla.file_version
 and fh.loaded_at=mla.max_loaded_at
 where mla.fund_code is null)
 
--- this is done to ensurethat MV is summed 
+-- this is done to ensure that MV is summed 
 select file_name, loaded_at, file_version, fund_code, as_of_date, instrument_id, currency, is_current_row, sum(mv_local) as mv_local from all_holdings
 group by all ;
 
@@ -50,7 +50,7 @@ group by all ;
 ------------------------all the below tables follow the same PATTERN
 -- 1. clean the table
 -- 2.pick the max loaded at date
--- 3. join the table back to set an in_current_row=1 or 0 and in the gold layer we wil only select is_current_row=1-----------------------------
+-- 3. join the table back to set an is_current_row=1 or 0 and in the gold layer we wil only select is_current_row=1-----------------------------
 create or replace table lde_test.silver.silver_fund as 
 with cleansed_fund as (
 select upper(trim(fund_code)) as fund_code, trim(fund_name) as fund_name, upper(trim(base_currency)) as Base_Currency, upper(trim(investment_team)) as investment_team, loaded_at from lde_test.bronze.bronze_fund),
