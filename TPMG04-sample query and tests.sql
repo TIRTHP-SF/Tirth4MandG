@@ -11,7 +11,7 @@ select ( select count(*)  from  (select  fund_code, instrument_id, as_of_date fr
 select ( select count(*)  from  (select  instrument_id, as_of_date from LDE_TEST.GOLD.instrument group by 1,2 having count(*) >1)  
 );
 
-select is_placeholder from lde_test.gold.instrument where instrument_id='I999'; -- check if the placeholfer flag is true - can also run by changing the equal to to a NOT to se if other rows appear
+select is_placeholder from lde_test.gold.instrument where instrument_id='I999'; -- check if the placeholder flag is true - can also run by changing the equal to to a NOT to se if other rows appear
 
 select * from lde_test.silver.silver_fx_rate where is_current_row=0; -- to check if we are dropping the correct row for ccy
 
