@@ -4,7 +4,7 @@ Technical test submission. I put my bullet points into AI to generate a well-for
 
 ## Run order
 
-Seed first (creates `LDE_TEST.LANDING`), then bronze, silver, gold, checks/consumer query, and RBAC last as ACCOUNTADMIN. Production would load incrementally.
+Seed first (creates `LDE_TEST.LANDING`), then bronze, silver, gold, sample query/tests, RBAC, and role tests as ACCOUNTADMIN. Production would load incrementally.
 TPMG01-->TPMG02-->TPMG03-->TPMG04-->TPMG05-->TPMG06
 
 ## Design
